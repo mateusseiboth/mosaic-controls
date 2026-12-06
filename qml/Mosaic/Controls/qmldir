@@ -1,0 +1,21 @@
+module Mosaic.Controls
+singleton Theme 1.0 Theme.qml
+Label 1.0 Label.qml
+Icon 1.0 Icon.qml
+Tilt 1.0 Tilt.qml
+Page 1.0 Page.qml
+PageStack 1.0 PageStack.qml
+Pivot 1.0 Pivot.qml
+PivotItem 1.0 PivotItem.qml
+AppBar 1.0 AppBar.qml
+AppBarButton 1.0 AppBarButton.qml
+AppBarMenuItem 1.0 AppBarMenuItem.qml
+Button 1.0 Button.qml
+ToggleSwitch 1.0 ToggleSwitch.qml
+CheckBox 1.0 CheckBox.qml
+RadioButton 1.0 RadioButton.qml
+Slider 1.0 Slider.qml
+ProgressBar 1.0 ProgressBar.qml
+TextBox 1.0 TextBox.qml
+ListItem 1.0 ListItem.qml
+MessageBox 1.0 MessageBox.qml
