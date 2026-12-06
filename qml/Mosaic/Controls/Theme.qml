@@ -103,4 +103,26 @@ QtObject {
     function iconSource(name) {
         return Qt.resolvedUrl("icons/" + name + ".svg")
     }
+
+    // Icons in another colour: the SVG with its white fill replaced, as a
+    // data URL. Cached per name+colour.
+    property var _tintCache: ({})
+    function tintedIcon(name, color) {
+        const hex = ("" + color).toLowerCase()
+        if (hex === "#ffffff") return iconSource(name)
+        const key = name + hex
+        if (_tintCache[key]) return _tintCache[key]
+        const x = new XMLHttpRequest()
+        try {
+            x.open("GET", iconSource(name), false)
+            x.send()
+        } catch (e) {
+            return iconSource(name)
+        }
+        const svg = (x.responseText || "").replace(/#ffffff/g, hex)
+        if (!svg) return iconSource(name)
+        const url = "data:image/svg+xml;utf8," + encodeURIComponent(svg)
+        _tintCache[key] = url
+        return url
+    }
 }

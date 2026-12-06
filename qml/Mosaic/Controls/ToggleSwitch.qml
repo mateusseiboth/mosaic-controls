@@ -9,6 +9,10 @@ Item {
     property bool checked: false
     property string onText: "Ligado"
     property string offText: "Desligado"
+    // false: a tap only emits toggled() and `checked` follows whatever it is
+    // bound to (e.g. the real Wi-Fi state).
+    property bool autoToggle: true
+    signal toggled()
 
     implicitWidth: 300
     implicitHeight: (header ? headerLabel.height + 4 : 0) + 44
@@ -65,6 +69,9 @@ Item {
     MouseArea {
         anchors.fill: parent
         enabled: sw.enabled
-        onClicked: sw.checked = !sw.checked
+        onClicked: {
+            if (sw.autoToggle) sw.checked = !sw.checked
+            sw.toggled()
+        }
     }
 }
