@@ -19,3 +19,5 @@ ProgressBar 1.0 ProgressBar.qml
 TextBox 1.0 TextBox.qml
 ListItem 1.0 ListItem.qml
 MessageBox 1.0 MessageBox.qml
+PinPad 1.0 PinPad.qml
+LockClock 1.0 LockClock.qml

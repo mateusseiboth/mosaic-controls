@@ -24,13 +24,44 @@ QtObject {
         { name: "malva",      color: "#76608a" }, { name: "taupe",     color: "#87794e" }
     ]
 
+    readonly property string configUrl: StandardPaths.writableLocation(StandardPaths.ConfigLocation) + "/mosaic/theme.ini"
+
     property Settings store: Settings {
-        location: StandardPaths.writableLocation(StandardPaths.ConfigLocation) + "/mosaic/theme.ini"
+        location: theme.configUrl
         category: "theme"
         property string accent: "#0050ef"
     }
 
-    readonly property color accent: store.accent
+    // The accent every app shows. Re-read from the file every couple of
+    // seconds so a change made in Configurações reaches running apps.
+    // (Reading a file:// URL needs QML_XHR_ALLOW_FILE_READ=1; Mosaic apps set it.)
+    property string _accent: store.accent
+    readonly property color accent: _accent
+
+    function setAccent(c) {
+        store.accent = c
+        store.sync()
+        _accent = c
+    }
+
+    function reload() {
+        const x = new XMLHttpRequest()
+        try {
+            x.open("GET", configUrl, false)
+            x.send()
+        } catch (e) {
+            return
+        }
+        const m = /accent=(#[0-9a-fA-F]{6})/.exec(x.responseText || "")
+        if (m && m[1] !== _accent) _accent = m[1]
+    }
+
+    property Timer poll: Timer {
+        interval: 2000
+        running: true
+        repeat: true
+        onTriggered: theme.reload()
+    }
 
     // ---- Dark theme brushes
     readonly property color background: "#000000"
