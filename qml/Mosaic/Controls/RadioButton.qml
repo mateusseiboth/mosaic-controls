@@ -10,7 +10,6 @@ Tilt {
     property var group: null
     property int value: 0
     property bool checked: group ? group.value === value : false
-    property bool enabled: true
 
     implicitWidth: ring.width + 14 + label.implicitWidth
     implicitHeight: 44

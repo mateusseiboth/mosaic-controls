@@ -8,7 +8,6 @@ Tilt {
 
     property string text
     property bool accent: false
-    property bool enabled: true
 
     implicitWidth: Math.max(label.implicitWidth + 40, 100)
     implicitHeight: 52

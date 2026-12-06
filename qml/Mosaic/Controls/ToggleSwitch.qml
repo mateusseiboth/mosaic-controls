@@ -9,7 +9,6 @@ Item {
     property bool checked: false
     property string onText: "Ligado"
     property string offText: "Desligado"
-    property bool enabled: true
 
     implicitWidth: 300
     implicitHeight: (header ? headerLabel.height + 4 : 0) + 44

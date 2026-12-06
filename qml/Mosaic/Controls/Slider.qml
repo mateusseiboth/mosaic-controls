@@ -9,7 +9,6 @@ Item {
     property real to: 100
     property real value: 0
     property real stepSize: 0
-    property bool enabled: true
     signal moved()
 
     implicitWidth: 300

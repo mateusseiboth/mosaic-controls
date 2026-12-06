@@ -5,7 +5,6 @@ Tilt {
 
     property string text
     property bool checked: false
-    property bool enabled: true
 
     implicitWidth: box.width + 14 + label.implicitWidth
     implicitHeight: 44
