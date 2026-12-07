@@ -17,6 +17,8 @@ QML controls in the Windows Phone 8.1 style, shared by every part of **Mosaic** 
 | `PageStack`, `Page` | Navigation with turnstile transitions; Back pops, and quits from the first page |
 | `AppBar`, `AppBarButton`, `AppBarMenuItem` | Round buttons and "…"; slides open with labels and menu, dims the page |
 | `Tilt` | The press effect: leans away from the finger, sinks at the centre |
+| `ListPicker` | The phone's list picker: header and a box with the choice; up to five choices unroll in place, longer lists open full screen with the turnstile |
+| `DatePicker`, `TimePicker`, `PickerColumn`, `PickerField` | Full-screen date and time pickers with looping columns of squares (24 h, or 12 h with AM/PM by locale), and the form field that opens them |
 | `Button`, `ToggleSwitch`, `CheckBox`, `RadioButton`, `Slider`, `ProgressBar` (incl. running dots), `TextBox`, `ListItem`, `MessageBox`, `Label`, `Icon` | |
 
 Metrics follow the Windows Phone 8 guidelines (480 px wide) multiplied by 0.9.
