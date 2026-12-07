@@ -76,8 +76,13 @@ QtObject {
     readonly property color textBoxText: "#000000"
     readonly property color error: "#ff6b6b"
 
-    // ---- Type. Selawik has Segoe UI's metrics (OFL); falls back to the system sans.
+    // ---- Type. Selawik (bundled, OFL) has Segoe UI's metrics: light, regular,
+    // semibold and bold all register as the family "Selawik".
     readonly property string fontFamily: "Selawik"
+    property FontLoader _light: FontLoader { source: Qt.resolvedUrl("fonts/selawkl.ttf") }
+    property FontLoader _regular: FontLoader { source: Qt.resolvedUrl("fonts/selawk.ttf") }
+    property FontLoader _semibold: FontLoader { source: Qt.resolvedUrl("fonts/selawksb.ttf") }
+    property FontLoader _bold: FontLoader { source: Qt.resolvedUrl("fonts/selawkb.ttf") }
 
     readonly property real fontSmall: 16.8        // PhoneFontSizeSmall 18.667
     readonly property real fontNormal: 18         // 20

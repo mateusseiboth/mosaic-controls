@@ -33,7 +33,7 @@ Other projects find the module through an import path; mosaic-shell and mosaic-g
 
 ## Icons and fonts
 
-`qml/Mosaic/Controls/icons/` holds a subset of [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) (MIT, see the LICENSE file there), recoloured white. Text uses [Selawik](https://github.com/microsoft/Selawik) (OFL, Segoe UI metrics) when it is installed. No proprietary Microsoft fonts, icons or sounds are included.
+`qml/Mosaic/Controls/icons/` holds a subset of [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) (MIT, see the LICENSE file there), recoloured white. Text uses [Selawik](https://github.com/microsoft/Selawik), bundled in `qml/Mosaic/Controls/fonts/` (SIL Open Font License 1.1, see the LICENSE.txt there; Segoe UI metrics) and loaded by `Theme`. No proprietary Microsoft fonts, icons or sounds are included.
 
 ## Not affiliated with Microsoft
 
