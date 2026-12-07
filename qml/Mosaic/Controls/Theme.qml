@@ -119,6 +119,10 @@ QtObject {
     readonly property real pageMargin: 21.6       // content left edge, 24
     readonly property real touchTarget: 43        // minimum hit size
 
+    // ---- On-screen keyboard: width / height. The shell widens it while an
+    // app is shown sideways, so the keys get wide and short as on the phone.
+    property real keyboardAspect: 3250 / 2310
+
     // ---- Motion
     readonly property int durationFast: 120
     readonly property int durationNormal: 250
