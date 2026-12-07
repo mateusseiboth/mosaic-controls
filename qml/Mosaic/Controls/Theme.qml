@@ -25,6 +25,8 @@ QtObject {
     ]
 
     readonly property string configUrl: StandardPaths.writableLocation(StandardPaths.ConfigLocation) + "/mosaic/theme.ini"
+    // Configurações > Facilidade de acesso > tamanho do texto (shell.ini, text_scale in %).
+    readonly property string shellConfigUrl: StandardPaths.writableLocation(StandardPaths.ConfigLocation) + "/mosaic/shell.ini"
 
     property Settings store: Settings {
         location: theme.configUrl
@@ -45,6 +47,7 @@ QtObject {
     }
 
     function reload() {
+        readTextScale()
         const x = new XMLHttpRequest()
         try {
             x.open("GET", configUrl, false)
@@ -54,6 +57,22 @@ QtObject {
         }
         const m = /accent=(#[0-9a-fA-F]{6})/.exec(x.responseText || "")
         if (m && m[1] !== _accent) _accent = m[1]
+    }
+
+    // Body text grows with the setting (100 to 200%); headers and the big
+    // clock keep their size, as on the phone.
+    property real textScale: 1.0
+    function readTextScale() {
+        const x = new XMLHttpRequest()
+        try {
+            x.open("GET", shellConfigUrl, false)
+            x.send()
+        } catch (e) {
+            return
+        }
+        const m = /text_scale=(\d+)/.exec(x.responseText || "")
+        const next = m ? Math.max(100, Math.min(200, parseInt(m[1]))) / 100 : 1.0
+        if (next !== textScale) textScale = next
     }
 
     property Timer poll: Timer {
@@ -84,11 +103,11 @@ QtObject {
     property FontLoader _semibold: FontLoader { source: Qt.resolvedUrl("fonts/selawksb.ttf") }
     property FontLoader _bold: FontLoader { source: Qt.resolvedUrl("fonts/selawkb.ttf") }
 
-    readonly property real fontSmall: 16.8        // PhoneFontSizeSmall 18.667
-    readonly property real fontNormal: 18         // 20
-    readonly property real fontMedium: 20.4       // 22.667
-    readonly property real fontMediumLarge: 22.8  // 25.333
-    readonly property real fontLarge: 28.8        // 32
+    readonly property real fontSmall: 16.8 * textScale        // PhoneFontSizeSmall 18.667
+    readonly property real fontNormal: 18 * textScale         // 20
+    readonly property real fontMedium: 20.4 * textScale       // 22.667
+    readonly property real fontMediumLarge: 22.8 * textScale  // 25.333
+    readonly property real fontLarge: 28.8 * textScale        // 32
     readonly property real fontExtraLarge: 38.4   // 42.667
     readonly property real fontExtraExtraLarge: 64.8 // 72
     readonly property real fontPivotHeader: 57.6  // pivot/panorama item headers, 64
