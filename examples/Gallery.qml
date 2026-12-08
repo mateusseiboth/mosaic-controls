@@ -12,6 +12,9 @@ Window {
     color: Theme.background
     title: "Mosaic Controls"
 
+    // grabToImage() leaves out the window colour: paint it for the shots.
+    Rectangle { anchors.fill: parent; color: Theme.background }
+
     PageStack {
         id: stack
         anchors.fill: parent

@@ -9,6 +9,9 @@ Item {
     property real to: 100
     property real value: 0
     property real stepSize: 0
+    // Trilho e marcador: o player de vídeo, sempre escuro, passa os seus.
+    property color trackColor: Theme.chromeLight
+    property color thumbColor: Theme.foreground
     signal moved()
 
     implicitWidth: 300
@@ -34,7 +37,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             width: parent.width
             height: 10
-            color: Theme.chromeLight
+            color: slider.trackColor
         }
         Rectangle {
             anchors.verticalCenter: parent.verticalCenter
@@ -47,7 +50,7 @@ Item {
             height: 28
             anchors.verticalCenter: parent.verticalCenter
             x: slider.position * (parent.width - width)
-            color: Theme.foreground
+            color: slider.thumbColor
         }
 
         MouseArea {

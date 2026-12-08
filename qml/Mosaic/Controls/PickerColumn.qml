@@ -78,13 +78,14 @@ Item {
                 anchors.fill: parent
                 color: cell.isCurrent ? Theme.accent : "transparent"
                 border.width: cell.isCurrent ? 0 : 2.7
-                border.color: Theme.chromeLight
+                // chromeLight is too faint on white once the cell fades.
+                border.color: Theme.light ? Theme.border : Theme.chromeLight
             }
             Text {
                 x: 8
                 y: 6
                 text: column.secondaryText(cell.index)
-                color: cell.isCurrent ? Theme.foreground : Theme.subtle
+                color: cell.isCurrent ? "#ffffff" : Theme.subtle
                 font.family: Theme.fontFamily
                 font.pixelSize: Theme.fontSmall
             }
@@ -93,7 +94,7 @@ Item {
                 anchors.bottom: parent.bottom
                 anchors.bottomMargin: 2
                 text: column.primaryText(cell.index)
-                color: cell.isCurrent ? Theme.foreground : Theme.subtle
+                color: cell.isCurrent ? "#ffffff" : Theme.subtle
                 font.family: Theme.fontFamily
                 font.pixelSize: Theme.fontExtraLarge
                 font.weight: Font.Light

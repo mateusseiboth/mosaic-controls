@@ -20,7 +20,7 @@ Tilt {
         width: 48; height: 48
         anchors.verticalCenter: parent.verticalCenter
         color: Theme.accent
-        Icon { anchors.centerIn: parent; name: item.icon; size: 26 }
+        Icon { anchors.centerIn: parent; name: item.icon; size: 26; color: "#ffffff" }
     }
 
     Column {

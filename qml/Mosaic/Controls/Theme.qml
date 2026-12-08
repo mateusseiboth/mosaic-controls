@@ -32,6 +32,7 @@ QtObject {
         location: theme.configUrl
         category: "theme"
         property string accent: "#0050ef"
+        property string background: "dark"
     }
 
     // The accent every app shows. Re-read from the file every couple of
@@ -46,6 +47,17 @@ QtObject {
         _accent = c
     }
 
+    // Fundo claro ou escuro (Configurações > Personalização > Cores grava
+    // background=light|dark no mesmo arquivo), relido junto com o acento.
+    property bool _isLight: store.background === "light"
+    readonly property bool light: _isLight
+
+    function setBackground(name) {
+        store.background = name
+        store.sync()
+        _isLight = name === "light"
+    }
+
     function reload() {
         readTextScale()
         const x = new XMLHttpRequest()
@@ -55,8 +67,12 @@ QtObject {
         } catch (e) {
             return
         }
-        const m = /accent=(#[0-9a-fA-F]{6})/.exec(x.responseText || "")
+        const text = x.responseText || ""
+        const m = /accent=(#[0-9a-fA-F]{6})/.exec(text)
         if (m && m[1] !== _accent) _accent = m[1]
+        const b = /background=(light|dark)/.exec(text)
+        const nextLight = b ? b[1] === "light" : false
+        if (nextLight !== _isLight) _isLight = nextLight
     }
 
     // Body text grows with the setting (100 to 200%); headers and the big
@@ -82,18 +98,19 @@ QtObject {
         onTriggered: theme.reload()
     }
 
-    // ---- Dark theme brushes
-    readonly property color background: "#000000"
-    readonly property color foreground: "#ffffff"
-    readonly property color subtle: "#99ffffff"
-    readonly property color disabled: "#66ffffff"
-    readonly property color chrome: "#1f1f1f"
-    readonly property color chromeLight: "#333333"
-    readonly property color border: "#bfbfbf"
-    readonly property color textBox: "#bfbfbf"
+    // ---- Theme brushes: the phone's light and dark themes (PhoneBackground,
+    // PhoneForeground, PhoneSubtle... brushes of Windows Phone 8).
+    readonly property color background: light ? "#ffffff" : "#000000"
+    readonly property color foreground: light ? "#de000000" : "#ffffff"
+    readonly property color subtle: light ? "#66000000" : "#99ffffff"
+    readonly property color disabled: light ? "#4d000000" : "#66ffffff"
+    readonly property color chrome: light ? "#dddddd" : "#1f1f1f"
+    readonly property color chromeLight: light ? "#cccccc" : "#333333"
+    readonly property color border: light ? "#99000000" : "#bfbfbf"
+    readonly property color textBox: light ? "#26000000" : "#bfbfbf"
     readonly property color textBoxFocused: "#ffffff"
     readonly property color textBoxText: "#000000"
-    readonly property color error: "#ff6b6b"
+    readonly property color error: light ? "#c50f1f" : "#ff6b6b"
 
     // ---- Type. Selawik (bundled, OFL) has Segoe UI's metrics: light, regular,
     // semibold and bold all register as the family "Selawik".
@@ -132,11 +149,20 @@ QtObject {
         return Qt.resolvedUrl("icons/" + name + ".svg")
     }
 
+    // "#rrggbb" plus the alpha as an SVG attribute: the SVG renderer does
+    // not read Qt's "#aarrggbb".
+    function _svgFill(color) {
+        const c = Qt.color(color)
+        const hex = n => ("0" + Math.round(n * 255).toString(16)).slice(-2)
+        const rgb = "#" + hex(c.r) + hex(c.g) + hex(c.b)
+        return c.a < 1 ? rgb + "\" fill-opacity=\"" + c.a.toFixed(3) : rgb
+    }
+
     // Icons in another colour: the SVG with its white fill replaced, as a
     // data URL. Cached per name+colour.
     property var _tintCache: ({})
     function tintedIcon(name, color) {
-        const hex = ("" + color).toLowerCase()
+        const hex = _svgFill(color)
         if (hex === "#ffffff") return iconSource(name)
         const key = name + hex
         if (_tintCache[key]) return _tintCache[key]

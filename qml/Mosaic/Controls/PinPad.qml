@@ -32,7 +32,7 @@ Grid {
             Text {
                 anchors.centerIn: parent
                 text: key.modelData
-                color: Theme.foreground
+                color: area.pressed ? "#ffffff" : Theme.foreground
                 font.family: Theme.fontFamily
                 font.pixelSize: key.special ? Theme.fontMedium : Theme.fontLarge
                 font.weight: Font.Light
