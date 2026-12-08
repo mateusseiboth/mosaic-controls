@@ -50,7 +50,10 @@ QtObject {
     // Fundo claro ou escuro (Configurações > Personalização > Cores grava
     // background=light|dark no mesmo arquivo), relido junto com o acento.
     property bool _isLight: store.background === "light"
-    readonly property bool light: _isLight
+    // Alto contraste (Configurações > Facilidade de acesso): pure black and
+    // white with white borders; it wins over the light theme.
+    property bool highContrast: false
+    readonly property bool light: _isLight && !highContrast
 
     function setBackground(name) {
         store.background = name
@@ -67,12 +70,18 @@ QtObject {
         } catch (e) {
             return
         }
-        const text = x.responseText || ""
+        applyThemeText(x.responseText || "")
+    }
+
+    // Applies theme.ini's text (accent, background, high_contrast).
+    function applyThemeText(text) {
         const m = /accent=(#[0-9a-fA-F]{6})/.exec(text)
         if (m && m[1] !== _accent) _accent = m[1]
         const b = /background=(light|dark)/.exec(text)
         const nextLight = b ? b[1] === "light" : false
         if (nextLight !== _isLight) _isLight = nextLight
+        const nextContrast = /high_contrast=true/.test(text)
+        if (nextContrast !== highContrast) highContrast = nextContrast
     }
 
     // Body text grows with the setting (100 to 200%); headers and the big
@@ -102,11 +111,11 @@ QtObject {
     // PhoneForeground, PhoneSubtle... brushes of Windows Phone 8).
     readonly property color background: light ? "#ffffff" : "#000000"
     readonly property color foreground: light ? "#de000000" : "#ffffff"
-    readonly property color subtle: light ? "#66000000" : "#99ffffff"
-    readonly property color disabled: light ? "#4d000000" : "#66ffffff"
-    readonly property color chrome: light ? "#dddddd" : "#1f1f1f"
-    readonly property color chromeLight: light ? "#cccccc" : "#333333"
-    readonly property color border: light ? "#99000000" : "#bfbfbf"
+    readonly property color subtle: highContrast ? "#ffffff" : light ? "#66000000" : "#99ffffff"
+    readonly property color disabled: highContrast ? "#a6a6a6" : light ? "#4d000000" : "#66ffffff"
+    readonly property color chrome: highContrast ? "#000000" : light ? "#dddddd" : "#1f1f1f"
+    readonly property color chromeLight: highContrast ? "#000000" : light ? "#cccccc" : "#333333"
+    readonly property color border: highContrast ? "#ffffff" : light ? "#99000000" : "#bfbfbf"
     readonly property color textBox: light ? "#26000000" : "#bfbfbf"
     readonly property color textBoxFocused: "#ffffff"
     readonly property color textBoxText: "#000000"

@@ -48,6 +48,8 @@ Other projects find the module through an import path; mosaic-shell and mosaic-g
 | `border` | `#99000000` | `#BFBFBF` |
 | `textBox` / `textBoxFocused` / `textBoxText` | `#26000000` / `#FFFFFF` / `#000000` | `#BFBFBF` / `#FFFFFF` / `#000000` |
 
+`high_contrast=true` in the same file (Configurações > Facilidade de acesso > Alto contraste) turns `Theme.highContrast` on: black background, white text, subtle text and borders, black chrome with a white edge; it wins over the light theme.
+
 `Icon` draws in `Theme.foreground` by default; glyphs on the accent colour (tiles, list squares, filled buttons) pass `color: "#ffffff"` so they stay white in both themes. Colours with alpha are written into the SVG as `fill-opacity`. `Button` takes `foreground` and `pressedText` for buttons drawn over the accent.
 
 `AppBar` picks its glyph colour from its own `color` (`Theme.contrastOn`): a viewer that keeps a dark bar over a photo, video or the camera (`color: "#cc000000"`) gets white glyphs in the light theme too.

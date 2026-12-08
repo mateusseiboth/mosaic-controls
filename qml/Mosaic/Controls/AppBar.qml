@@ -47,6 +47,14 @@ Item {
         Behavior on height { NumberAnimation { duration: Theme.durationNormal; easing.type: Easing.OutCubic } }
         clip: true
 
+        // High contrast: a white line marks the bar's edge on the black page.
+        Rectangle {
+            width: parent.width
+            height: 2
+            color: Theme.border
+            visible: Theme.highContrast
+        }
+
         // Swipe the bar up to open, down to close.
         DragHandler {
             target: null
