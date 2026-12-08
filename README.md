@@ -54,6 +54,10 @@ Other projects find the module through an import path; mosaic-shell and mosaic-g
 
 `AppBar` picks its glyph colour from its own `color` (`Theme.contrastOn`): a viewer that keeps a dark bar over a photo, video or the camera (`color: "#cc000000"`) gets white glyphs in the light theme too.
 
+## Accessibility
+
+Controls expose roles and names to screen readers (the Narrador uses Orca over AT-SPI): buttons by their text, check boxes, radio buttons and toggle switches with their checked state, list items by title and subtitle, app bar buttons and menu items by their labels.
+
 ## Tests
 
 ```sh

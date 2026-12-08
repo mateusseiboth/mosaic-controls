@@ -78,6 +78,8 @@ Item {
                     height: bar.barHeight + (bar.expanded ? panel.labelsHeight : 0)
                     opacity: modelData.enabled ? 1 : 0.4
                     tiltEnabled: modelData.enabled
+                    enabled: modelData.enabled
+                    Accessible.name: modelData.text
                     onClicked: if (modelData.enabled) { bar.expanded = false; modelData.clicked() }
 
                     Rectangle {
@@ -130,6 +132,9 @@ Item {
                 }
             }
             MouseArea { anchors.fill: parent; anchors.margins: -8; onClicked: bar.expanded = !bar.expanded }
+            Accessible.role: Accessible.Button
+            Accessible.name: bar.expanded ? "menos" : "mais"
+            Accessible.onPressAction: bar.expanded = !bar.expanded
         }
 
         Column {
@@ -146,6 +151,8 @@ Item {
                     width: menu.width
                     height: 46
                     opacity: modelData.enabled ? 1 : 0.4
+                    Accessible.role: Accessible.MenuItem
+                    Accessible.name: modelData.text
                     onClicked: if (modelData.enabled) { bar.expanded = false; modelData.triggered() }
                     Text {
                         anchors.verticalCenter: parent.verticalCenter

@@ -16,6 +16,12 @@ Item {
     signal clicked()
     signal pressAndHold()
 
+    // Screen readers (Narrador) see a button; derived controls give it a
+    // name and, for check boxes and the like, a role and state.
+    Accessible.role: Accessible.Button
+    Accessible.focusable: true
+    Accessible.onPressAction: if (enabled) root.clicked()
+
     // Normalised press point, -1..1 from the centre.
     property real nx: 0
     property real ny: 0

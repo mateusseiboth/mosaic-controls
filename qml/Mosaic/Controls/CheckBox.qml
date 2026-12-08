@@ -6,6 +6,11 @@ Tilt {
     property string text
     property bool checked: false
 
+    Accessible.role: Accessible.CheckBox
+    Accessible.name: text
+    Accessible.checkable: true
+    Accessible.checked: checked
+
     implicitWidth: box.width + 14 + label.implicitWidth
     implicitHeight: 44
     opacity: enabled ? 1 : 0.4

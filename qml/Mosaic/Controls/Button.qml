@@ -8,6 +8,7 @@ Tilt {
     id: btn
 
     property string text
+    Accessible.name: text
     property bool accent: false
     // Outline and text; the fill while pressed.
     property color foreground: Theme.foreground

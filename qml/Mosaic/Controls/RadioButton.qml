@@ -8,6 +8,11 @@ Tilt {
 
     property string text
     property var group: null
+
+    Accessible.role: Accessible.RadioButton
+    Accessible.name: text
+    Accessible.checkable: true
+    Accessible.checked: checked
     property int value: 0
     property bool checked: group ? group.value === value : false
 
