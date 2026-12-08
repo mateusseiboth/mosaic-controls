@@ -66,12 +66,24 @@ Item {
         textStyle: "mediumLarge"
     }
 
+    function flip() {
+        if (!sw.enabled) return
+        if (sw.autoToggle) sw.checked = !sw.checked
+        sw.toggled()
+    }
+
+    // For the Narrador: a check box named by its header.
+    Accessible.role: Accessible.CheckBox
+    Accessible.name: header
+    Accessible.checkable: true
+    Accessible.checked: checked
+    Accessible.focusable: true
+    Accessible.onPressAction: flip()
+    Accessible.onToggleAction: flip()
+
     MouseArea {
         anchors.fill: parent
         enabled: sw.enabled
-        onClicked: {
-            if (sw.autoToggle) sw.checked = !sw.checked
-            sw.toggled()
-        }
+        onClicked: sw.flip()
     }
 }

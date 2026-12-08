@@ -10,6 +10,9 @@ Item {
     property list<AppBarMenuItem> menuItems
     property bool expanded: false
     property color color: Theme.chrome
+    // Glyphs, labels and "…": whatever reads on the bar's colour, so a dark
+    // bar over a photo keeps white glyphs in the light theme too.
+    readonly property color foreground: Theme.contrastOn(color)
 
     readonly property real barHeight: 64.8          // 72
     readonly property real buttonWidth: 72          // 80
@@ -44,6 +47,14 @@ Item {
         Behavior on height { NumberAnimation { duration: Theme.durationNormal; easing.type: Easing.OutCubic } }
         clip: true
 
+        // High contrast: a white line marks the bar's edge on the black page.
+        Rectangle {
+            width: parent.width
+            height: 2
+            color: Theme.border
+            visible: Theme.highContrast
+        }
+
         // Swipe the bar up to open, down to close.
         DragHandler {
             target: null
@@ -67,6 +78,8 @@ Item {
                     height: bar.barHeight + (bar.expanded ? panel.labelsHeight : 0)
                     opacity: modelData.enabled ? 1 : 0.4
                     tiltEnabled: modelData.enabled
+                    enabled: modelData.enabled
+                    Accessible.name: modelData.text
                     onClicked: if (modelData.enabled) { bar.expanded = false; modelData.clicked() }
 
                     Rectangle {
@@ -74,15 +87,15 @@ Item {
                         width: bar.circle; height: bar.circle; radius: bar.circle / 2
                         x: (b.width - width) / 2
                         y: (bar.barHeight - height) / 2
-                        color: b.pressed ? Theme.foreground : "transparent"
-                        border.color: Theme.foreground
+                        color: b.pressed ? bar.foreground : "transparent"
+                        border.color: bar.foreground
                         border.width: 2
                         Icon {
                             anchors.centerIn: parent
                             name: b.modelData.icon
                             size: 21
-                            // Pressed: dark glyph on the white disc.
-                            color: b.pressed ? Theme.background : Theme.foreground
+                            // Pressed: the glyph turns to read on the filled disc.
+                            color: b.pressed ? Theme.contrastOn(bar.foreground) : bar.foreground
                         }
                     }
                     Text {
@@ -93,7 +106,7 @@ Item {
                         horizontalAlignment: Text.AlignHCenter
                         elide: Text.ElideRight
                         text: b.modelData.text.toLowerCase()
-                        color: Theme.foreground
+                        color: bar.foreground
                         font.family: Theme.fontFamily
                         font.pixelSize: 12
                         opacity: bar.expanded ? 1 : 0
@@ -115,10 +128,13 @@ Item {
                 spacing: 3.5
                 Repeater {
                     model: 3
-                    Rectangle { width: 3.5; height: 3.5; radius: 1.75; color: Theme.foreground }
+                    Rectangle { width: 3.5; height: 3.5; radius: 1.75; color: bar.foreground }
                 }
             }
             MouseArea { anchors.fill: parent; anchors.margins: -8; onClicked: bar.expanded = !bar.expanded }
+            Accessible.role: Accessible.Button
+            Accessible.name: bar.expanded ? "menos" : "mais"
+            Accessible.onPressAction: bar.expanded = !bar.expanded
         }
 
         Column {
@@ -135,11 +151,13 @@ Item {
                     width: menu.width
                     height: 46
                     opacity: modelData.enabled ? 1 : 0.4
+                    Accessible.role: Accessible.MenuItem
+                    Accessible.name: modelData.text
                     onClicked: if (modelData.enabled) { bar.expanded = false; modelData.triggered() }
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         text: m.modelData.text.toLowerCase()
-                        color: Theme.foreground
+                        color: bar.foreground
                         font.family: Theme.fontFamily
                         font.pixelSize: Theme.fontMediumLarge
                     }

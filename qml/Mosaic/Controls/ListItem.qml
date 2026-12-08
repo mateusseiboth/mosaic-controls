@@ -7,6 +7,10 @@ Tilt {
 
     property string title
     property string subtitle
+
+    Accessible.role: Accessible.ListItem
+    Accessible.name: title
+    Accessible.description: subtitle
     property bool subtitleAccent: false
     property string icon            // bundled glyph name, drawn on an accent square
     property alias trailing: trailingHolder.data
