@@ -50,6 +50,14 @@ Other projects find the module through an import path; mosaic-shell and mosaic-g
 
 `Icon` draws in `Theme.foreground` by default; glyphs on the accent colour (tiles, list squares, filled buttons) pass `color: "#ffffff"` so they stay white in both themes. Colours with alpha are written into the SVG as `fill-opacity`. `Button` takes `foreground` and `pressedText` for buttons drawn over the accent.
 
+`AppBar` picks its glyph colour from its own `color` (`Theme.contrastOn`): a viewer that keeps a dark bar over a photo, video or the camera (`color: "#cc000000"`) gets white glyphs in the light theme too.
+
+## Tests
+
+```sh
+tests/run.sh        # qmltestrunner, offscreen; needs the QtTest QML module
+```
+
 ## Icons and fonts
 
 `qml/Mosaic/Controls/icons/` holds a subset of [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) (MIT, see the LICENSE file there), recoloured white (`Icon` tints them). Text uses [Selawik](https://github.com/microsoft/Selawik), bundled in `qml/Mosaic/Controls/fonts/` (SIL Open Font License 1.1, see the LICENSE.txt there; Segoe UI metrics) and loaded by `Theme`. No proprietary Microsoft fonts, icons or sounds are included.

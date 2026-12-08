@@ -145,6 +145,15 @@ QtObject {
     readonly property int durationNormal: 250
     readonly property int durationTurnstile: 300
 
+    // Text colour that reads on `color`: white on dark, the light theme's
+    // near-black on light (perceived brightness, alpha ignored: a translucent
+    // bar sits on whatever is behind it).
+    function contrastOn(color) {
+        const c = Qt.color(color)
+        const brightness = 0.299 * c.r + 0.587 * c.g + 0.114 * c.b
+        return brightness > 0.6 ? Qt.color("#de000000") : Qt.color("#ffffff")
+    }
+
     function iconSource(name) {
         return Qt.resolvedUrl("icons/" + name + ".svg")
     }
