@@ -6,7 +6,9 @@ import QtQuick
 Item {
     id: root
 
-    default property alias content: holder.data
+    // Not "content": a derived control (Button, ListItem…) used as a delegate
+    // would see this property instead of an outer item with id "content".
+    default property alias tiltContent: holder.data
     property bool tiltEnabled: true
     property real maxAngle: 9
 

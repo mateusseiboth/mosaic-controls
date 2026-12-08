@@ -82,8 +82,7 @@ Item {
                             name: b.modelData.icon
                             size: 21
                             // Pressed: dark glyph on the white disc.
-                            layer.enabled: b.pressed
-                            opacity: b.pressed ? 0.15 : 1
+                            color: b.pressed ? Theme.background : Theme.foreground
                         }
                     }
                     Text {

@@ -21,3 +21,8 @@ ListItem 1.0 ListItem.qml
 MessageBox 1.0 MessageBox.qml
 PinPad 1.0 PinPad.qml
 LockClock 1.0 LockClock.qml
+PickerColumn 1.0 PickerColumn.qml
+PickerField 1.0 PickerField.qml
+DatePicker 1.0 DatePicker.qml
+TimePicker 1.0 TimePicker.qml
+ListPicker 1.0 ListPicker.qml

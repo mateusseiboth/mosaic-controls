@@ -7,6 +7,11 @@ Item {
     id: pivot
 
     property string title
+    // Cores do título e dos cabeçalhos: quem põe o pivot sobre a cor de
+    // destaque (a faixa do Notas) passa branco.
+    property color titleColor: Theme.subtle
+    property color headerColor: Theme.foreground
+    property color headerDimColor: Theme.disabled
     default property list<PivotItem> items
     readonly property int count: items.length
     readonly property int currentIndex: count ? mod(Math.round(offset), count) : 0
@@ -43,6 +48,7 @@ Item {
         y: Theme.margin
         text: pivot.title
         textStyle: "title"
+        color: pivot.titleColor
         visible: pivot.title.length > 0
     }
 
@@ -79,7 +85,7 @@ Item {
                     required property int index
                     readonly property int page: pivot.mod(strip.base + index, pivot.count)
                     text: pivot.items[page] ? pivot.items[page].header : ""
-                    color: page === pivot.currentIndex ? Theme.foreground : Theme.disabled
+                    color: page === pivot.currentIndex ? pivot.headerColor : pivot.headerDimColor
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontPivotHeader
                     font.weight: Font.Light
